@@ -39,6 +39,8 @@
   let finalEl = null;
   let sendChain = Promise.resolve();
   let sendSeq = 0;
+  // Easter egg: ?g=golm (or /invite/golm) switches to a Moroccan theme. Nothing is sent to the sheet for it.
+  let GOLM = false;
 
   // Seeded generator: the animation is identical on every visit (same seed and order as the mockup).
   let seed = 11;
@@ -98,6 +100,7 @@
   function setLang(lang) {
     state.lang = lang;
     L = I18N[lang] || I18N.en;
+    if (GOLM && window.I18N_GOLM) L = Object.assign({}, L, window.I18N_GOLM[lang] || {});
     const html = document.documentElement;
     html.lang = lang;
     html.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -120,7 +123,7 @@
 
   // ---- Card faces -------------------------------------------------------------------------
   function fillCard(slot) {
-    slot.appendChild($('#card-tpl').content.cloneNode(true));
+    slot.appendChild($(GOLM ? '#card-golm-tpl' : '#card-tpl').content.cloneNode(true));
     applyTexts(slot);
   }
 
@@ -147,7 +150,9 @@
     dust.appendChild(frag);
 
     // Petals use the generator right after the dust, like the mockup.
-    const fills = ['#E6C3B8', '#D9A99C', '#EFD3C9', '#C9978A'];
+    // golm: mint leaves instead of rose petals.
+    const fills = GOLM ? ['#2E8B57', '#3E9B66', '#5DB07A', '#24724A'] : ['#E6C3B8', '#D9A99C', '#EFD3C9', '#C9978A'];
+    const vein = GOLM ? 'rgba(255,255,255,.35)' : 'rgba(150,90,80,.25)';
     const petals = [];
     for (let i = 0; i < 26; i++) {
       const w = 10 + Math.round(rnd() * 9);
@@ -158,7 +163,7 @@
       petals.push(
         '<span class="petal" style="' + css + '"><svg viewBox="0 0 24 30" style="' + fl + '">' +
         '<path d="M12 0 C21 6 23 19 12 30 C1 19 3 6 12 0 Z" fill="' + fills[i % 4] + '"></path>' +
-        '<path d="M12 3 C13 12 13 20 12 27" stroke="rgba(150,90,80,.25)" stroke-width=".8" fill="none"></path></svg></span>'
+        '<path d="M12 3 C13 12 13 20 12 27" stroke="' + vein + '" stroke-width=".8" fill="none"></path></svg></span>'
       );
     }
     petalsHTML = petals.join('');
@@ -323,7 +328,7 @@
   // Opening a personal link creates the guest's row in the sheet ("Opened"), once per browser
   // session. It never overwrites an answer already given.
   function recordVisit() {
-    if (!state.guest.slug || !RSVP_URL) return;
+    if (!state.guest.slug || !RSVP_URL || GOLM) return;
     const key = 'jl-open:' + state.guest.slug;
     try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) { /* ignore */ }
     sendRsvp({ slug: state.guest.slug, name: state.guest.name, response: 'opened', lang: state.lang })
@@ -331,6 +336,7 @@
   }
 
   async function sendRsvp(payload) {
+    if (GOLM) { await delay(300); return; } // easter egg: answers stay on this device only
     if (!RSVP_URL) {
       console.warn('RSVP_URL is not set in js/app.js — response not sent:', payload);
       await delay(300);
@@ -361,7 +367,8 @@
   function ensureAudio() {
     if (!audio) {
       try {
-        audio = new Audio(MUSIC_URL);
+        // golm: Moroccan music generated live (js/golm.js); otherwise the piano file.
+        audio = GOLM && window.GolmMusic ? window.GolmMusic() : new Audio(MUSIC_URL);
         audio.loop = true;
         audio.preload = 'auto';
         // Show the sound button as soon as music is actually heard.
@@ -447,6 +454,13 @@
     $('#replay').addEventListener('click', replay);
 
     state.guest = readGuest();
+    GOLM = state.guest.slug === 'golm';
+    if (GOLM) {
+      document.documentElement.classList.add('golm');
+      $$('.seal-half').forEach((img) => { img.src = 'assets/golm-seal.svg'; });
+      const tc = $('meta[name="theme-color"]');
+      if (tc) tc.content = '#F6E6CB';
+    }
     scene.classList.toggle('ask', !state.guest.slug);
     document.body.classList.toggle('ask-name', !state.guest.slug);
     setLang(pickLang());
@@ -462,6 +476,7 @@
       const fonts = state.lang === 'ar'
         ? ['700 18px Amiri', '400 30px "Amiri Quran"']
         : ['600 14px Cinzel', '400 32px "Pinyon Script"', '700 13px Cinzel'];
+      if (GOLM && state.lang !== 'ar') fonts.push('700 32px "El Messiri"', '600 16px "El Messiri"');
       await Promise.race([Promise.all(fonts.map((f) => document.fonts.load(f, L.envName))).catch(() => {}), delay(2000)]);
     }
 

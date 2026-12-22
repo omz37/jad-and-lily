@@ -104,3 +104,55 @@ window.I18N = {
     "music": "الموسيقى"
   }
 };
+
+// Easter egg "golm" (?g=golm or /invite/golm): Moroccan theme. These texts replace the ones above.
+window.I18N_GOLM = {
+  "en": {
+    "dear": "Marhaba {name}!",
+    "gSub": "Couscous special edition",
+    "gInch": "inshallah",
+    "caption": "Tap the khatem to open",
+    "sealAria": "Break the khatem and open the invitation",
+    "kindly": "Ya Golm, dust off\nyour finest babouches",
+    "party": "The engagement of",
+    "venue": "Venue & time to come, inshallah\nThe couscous is confirmed",
+    "cdLabel": "The mint tea is brewing",
+    "yes": "Wakha, I'm in",
+    "no": "I can't make it",
+    "msgYesS": "Bsahtek! A seat by the tagine is yours.",
+    "msgNoS": "We'll save you some couscous. Shukran!"
+  },
+  "fr": {
+    "dear": "Marhaba {name} !",
+    "gSub": "Édition spéciale couscous",
+    "gInch": "inchallah",
+    "caption": "Touchez le khatem pour ouvrir",
+    "sealAria": "Briser le khatem et ouvrir l’invitation",
+    "kindly": "Ya Golm, préparez\nvos plus belles babouches",
+    "party": "Les fiançailles de",
+    "venue": "Lieu et heure à venir, inchallah\nLe couscous, lui, est confirmé",
+    "cdLabel": "Le thé infuse depuis",
+    "yes": "Wakha, je viens",
+    "no": "Je ne peux pas",
+    "msgYesS": "Bsahtek ! On garde une place près du tajine.",
+    "msgNoS": "On te gardera du couscous. Choukrane !"
+  },
+  "ar": {
+    "dear": "مرحبا {name}!",
+    "gSub": "نسخة خاصة بالكسكس",
+    "gInch": "إن شاء الله",
+    "caption": "دقّ على الخاتم باش تحلّ الدعوة",
+    "sealAria": "هرّس الخاتم وحلّ الدعوة",
+    "kindly": "وجّد أحسن بلغة عندك\nوأجي نفرحو مجموعين",
+    "party": "بخطوبة",
+    "d2": " أبريل ٢٠٢٧",
+    "sDate": "السبت ١٠ أبريل ٢٠٢٧",
+    "venue": "البلاصة والوقت من بعد، إن شاء الله\nالكسكس مضمون",
+    "cdLabel": "الأتاي كيتخمّر",
+    "yes": "واخا، جاي",
+    "no": "ما نقدرش نجي",
+    "replay": "حلّها مرّة أخرى",
+    "msgYesS": "بصحتك! خلّينا ليك بلاصة حدا الطاجين.",
+    "msgNoS": "الله يسهّل، غادي نخبّيو ليك الكسكس."
+  }
+};

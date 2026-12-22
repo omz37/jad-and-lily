@@ -324,6 +324,83 @@ body:not(.ready) * { animation-play-state: paused !important; }
 .ar .f-btn { font-size: 16px !important; }
 .ar .dear { font-size: 28px; }
 
+/* ---------- Easter egg "golm": Moroccan theme (html.golm, set by app.js for ?g=golm) ---------- */
+html:not(.golm) .golm-only { display: none !important; }
+.golm {
+  --ink: #5A2E14; --soft: #7A4A2A; --bg1: #FFF8EC;
+  --env-back: #1F4E9C; --env-side: #1B4689; --env-bottom: #2557A8; --env-flap: #2A61B8;
+  --lining-bg: #E3A72F; --lining-pat: #1F4E9C; --env-name: #FFF3DA;
+  --dust: #C9962E; --spark: #E3A72F; --card-bg: #FFF8EC;
+  --cd-border: #C9962E; --cd-bg: rgba(255, 248, 236, .9);
+  --messiri: 'El Messiri', Georgia, serif;
+}
+.golm body { background: #EBD3AE; }
+.golm main { background: url(../assets/golm-zellige.svg) 0 0 / 44px repeat, radial-gradient(ellipse at 50% 35%, #FFF6E6 0%, #F6E6CB 70%, #EBD3AE 100%); }
+
+@keyframes swing { 0%, 100% { transform: rotate(-1.2deg) } 50% { transform: rotate(1.2deg) } }
+.lanterns { position: absolute; inset: 0; pointer-events: none; }
+.lantern { position: absolute; top: -300px; width: 54px; height: 390px; transform-origin: 50% 0; animation: swing 4.6s ease-in-out infinite; }
+.lantern svg { position: relative; display: block; }
+.lantern-l { left: 2px; }
+.lantern-r { right: 2px; animation-duration: 5.4s; animation-delay: -1.5s; }
+.lantern-glow { position: absolute; top: 300px; left: -18px; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, rgba(255,196,90,.55), rgba(255,196,90,0) 70%); }
+
+.golm .intro-dear { top: 30px; }
+.golm .dear { font-family: var(--messiri); font-weight: 700; font-size: 32px; color: #1F4E9C; -webkit-text-stroke: 0; }
+.golm-sub { margin-top: 4px; font-family: var(--caps); font-weight: 700; font-size: 12px; letter-spacing: .14em; color: #C2491D; animation: fadeUp 1s ease-out 1.6s both; }
+.golm .intro-date p { font-weight: 700; color: #5A2E14; }
+.golm .intro-date .golm-inch { margin-top: 4px; font-family: var(--messiri); font-weight: 600; font-size: 16px; letter-spacing: 0; color: #0F6B4B; animation-delay: 2.1s; }
+.golm .intro-caption p { font-weight: 700; color: #5A2E14; }
+.golm-table { top: 690px; display: flex; justify-content: center; align-items: flex-end; gap: 26px; }
+.golm-table svg { display: block; animation: fadeUp 1s ease-out 3.6s both; }
+
+/* Envelope: gold rim under the flap + a woven band along its top edge */
+.golm .flap-front::before { content: ''; position: absolute; inset: 0 0 -5px 0; background: #E3A72F; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.golm .flap-front::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; border-radius: 5px 5px 0 0; background: repeating-linear-gradient(90deg, #C2491D 0 10px, #E3A72F 10px 20px, #0F6B4B 20px 30px, #E3A72F 30px 40px); }
+.golm .halo { border-color: #C9962E; }
+.tassel { position: absolute; top: 510px; left: 100px; z-index: 7; transform-origin: 40px 8px; animation: swing 3.2s ease-in-out infinite; transition: opacity .4s; }
+.st1 .tassel { opacity: 0; }
+
+/* Card face: Moorish arch */
+.golm .inner-card-frame { border-radius: 150px 150px 6px 6px; }
+.golm .final-card, .golm .tilt, .golm .sweep-wrap { border-radius: 165px 165px 8px 8px; }
+.card-golm { border-radius: 165px 165px 8px 8px; background: #FFF8EC; box-shadow: inset 0 0 0 3px #C9962E; }
+.g-frame { position: absolute; inset: 8px; border: 1.5px solid #1F4E9C; border-radius: 158px 158px 4px 4px; }
+.g-text { position: absolute; top: 0; left: 18px; right: 18px; padding-top: 62px; display: flex; flex-direction: column; align-items: center; text-align: center; color: #5A2E14; font-family: var(--caps); font-weight: 700; }
+.g-kindly { font-size: 13px; line-height: 1.5; letter-spacing: .08em; white-space: pre-line; }
+.g-party { margin-top: 10px; font-size: 22px; letter-spacing: .06em; color: #C2491D; }
+.g-names { margin-top: 2px; font-family: var(--script); font-weight: 400; font-size: 54px; line-height: 1.05; color: #1F4E9C; }
+.g-amp { color: #C9962E; }
+.g-couscous { display: block; margin-top: 8px; }
+.g-day { margin-top: 6px; font-size: 12px; letter-spacing: .18em; }
+.g-date { margin-top: 2px; font-size: 17px; letter-spacing: .08em; }
+.g-date .sup { font-size: 10px; vertical-align: 6px; }
+.g-venue { margin-top: 8px; font-size: 12px; line-height: 1.45; letter-spacing: .06em; white-space: pre-line; color: #0F6B4B; }
+
+/* Countdown, buttons, message */
+.golm .cd-label { font-weight: 700; }
+.golm .cd-unit { background: #1F4E9C; border: none; }
+.golm .cd-num { font-family: var(--messiri); font-weight: 700; font-size: 24px; color: #FFF3DA; }
+.golm .cd-lab { font-family: var(--messiri); font-weight: 600; font-size: 12px; letter-spacing: 0; color: #FFF3DA; }
+.golm .rsvp-btn.yes { background: #0F6B4B; color: #FFF8EC; box-shadow: 0 3px 10px rgba(15,107,75,.3); }
+.golm .rsvp-btn.no { background: #FFF8EC; color: #9E3512; box-shadow: inset 0 0 0 2px #C2491D; }
+.golm .rsvp-btn.yes.sel { box-shadow: 0 0 0 2px #FFF8EC, 0 0 0 4px #0F6B4B; }
+.golm .rsvp-btn.no.sel { box-shadow: inset 0 0 0 2px #C2491D, 0 0 0 2px #FFF8EC, 0 0 0 4px #C2491D; }
+.golm .msg { font-family: var(--messiri); font-size: 15px; color: #0F6B4B; }
+.golm .replay-btn, .golm .music-btn { border: 1.5px solid #C9962E; font-weight: 700; }
+
+/* Arabic (golm) */
+.golm.ar .dear { font-size: 30px; }
+.golm.ar .golm-sub, .golm.ar .golm-inch { font-size: 17px !important; }
+.ar .g-kindly, .ar .g-venue { font-size: 17px; line-height: 1.35; }
+.ar .g-party { margin-top: 4px; font-size: 24px; }
+.ar .g-names { font-size: 42px; line-height: 1.25; margin-top: 0; }
+.ar .g-couscous { margin-top: 2px; }
+.ar .g-day { font-size: 16px; margin-top: 2px; }
+.ar .g-date { font-size: 19px; margin-top: 0; }
+.ar .g-venue { margin-top: 4px; }
+.golm.ar .cd-num, .golm.ar .cd-lab { font-family: 'Amiri', serif !important; }
+
 /* ---------- Scene scaling ---------- */
 @media (min-width: 700px) and (min-height: 900px) { .scene { zoom: 1.15 } }
 @media (max-height: 780px) { .scene { zoom: .88 } }
