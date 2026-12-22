@@ -12,7 +12,7 @@
   const EVENT_DATE = new Date(2027, 3, 10, 0, 0, 0);
   const MUSIC_URL = 'assets/canon-piano.mp3';
   const MUSIC_VOLUME = 0.6;
-  const STAGE_TIMES = [450, 1300, 2900]; // ms after the tap → stages 2, 3, 4
+  const STAGE_TIMES = [600, 1450, 3050]; // ms after the tap → stages 2, 3, 4 (the seal dissolves first)
   const LANGS = ['en', 'fr', 'ar'];
 
   // ---- Helpers ----------------------------------------------------------------------------
@@ -180,6 +180,22 @@
       );
     }
     sparksHTML = sparks.join('');
+
+    // Gold dust the seal dissolves into: starts spread over the seal, rises and fades.
+    // Fixed formulas (not the seeded generator) so the dust and petals above stay unchanged.
+    const sealDust = [];
+    for (let i = 0; i < 40; i++) {
+      const a = i * 2.39996;                      // golden angle: even spread over the seal
+      const r = 6 + (i * 37 % 29);                // 6–34 px from the centre
+      const x = Math.round(Math.cos(a) * r), y = Math.round(Math.sin(a) * r);
+      const s = 3 + (i % 3);
+      sealDust.push(
+        '<span class="sd" style="left:' + (x - s / 2) + 'px;top:' + (y - s / 2) + 'px;width:' + s + 'px;height:' + s + 'px;' +
+        '--dx:' + Math.round(x * 2.6 + Math.sin(i * 1.7) * 30) + 'px;--dy:' + Math.round(-110 - ((i * 53) % 150)) + 'px;' +
+        'animation-delay:' + (0.05 + (i % 7) * 0.04).toFixed(2) + 's"></span>'
+      );
+    }
+    $('.seal-dust').innerHTML = sealDust.join('');
   }
 
   // ---- Stage machine ----------------------------------------------------------------------

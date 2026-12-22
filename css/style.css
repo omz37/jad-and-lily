@@ -170,7 +170,7 @@ body:not(.ready) * { animation-play-state: paused !important; }
 .flap-back-lining { position: absolute; left: 6px; right: 6px; top: 5px; bottom: 0; clip-path: polygon(0 100%, 100% 100%, 50% 0); }
 
 .halo { position: absolute; top: 476px; left: 136px; width: 88px; height: 88px; box-sizing: border-box; border-radius: 50%; border: 1px solid var(--ink); z-index: 7; pointer-events: none; animation: halo 2.6s ease-out infinite; }
-.st1 .halo { opacity: 0; }
+.st1 .halo { opacity: 0; animation: none; }
 
 .seal-btn {
   position: absolute; top: 478px; left: 138px; width: 84px; height: 84px;
@@ -180,15 +180,20 @@ body:not(.ready) * { animation-play-state: paused !important; }
 }
 .seal-btn:hover { transform: scale(1.07); }
 .st1 .seal-btn { pointer-events: none; }
-.seal-half {
-  position: absolute; inset: 0; width: 84px; height: 84px; display: block;
-  transition: transform .9s cubic-bezier(.55,.05,.7,.45), opacity .5s ease-in .35s;
+/* Opening: the seal stays whole, lights up and dissolves into gold dust that rises (.seal-dust). */
+.seal-half { position: absolute; inset: 0; width: 84px; height: 84px; display: block; }
+.seal-r { display: none; }
+@keyframes sealMelt {
+  0% { transform: none; filter: brightness(1); opacity: 1 }
+  35% { transform: scale(1.07); filter: brightness(1.35) drop-shadow(0 0 12px rgba(240,214,154,.9)); opacity: 1 }
+  100% { transform: scale(.88); filter: brightness(1.5); opacity: 0 }
 }
-.seal-l { clip-path: polygon(0 0, 52% 0, 47% 18%, 56% 33%, 46% 50%, 55% 66%, 45% 82%, 51% 100%, 0 100%); }
-.seal-r { clip-path: polygon(52% 0, 100% 0, 100% 100%, 51% 100%, 45% 82%, 55% 66%, 46% 50%, 56% 33%, 47% 18%); }
-.st1 .seal-half { opacity: 0; }
-.st1 .seal-l { transform: translate(-26px, 50px) rotate(-34deg); }
-.st1 .seal-r { transform: translate(28px, 58px) rotate(28deg); }
+.st1 .seal-half { animation: sealMelt .65s ease-in both; }
+
+.seal-dust { position: absolute; left: 180px; top: 520px; width: 0; height: 0; z-index: 9; pointer-events: none; }
+.sd { position: absolute; border-radius: 50%; background: var(--dust); box-shadow: 0 0 6px 1px rgba(245,215,150,.8); opacity: 0; }
+@keyframes sdRise { 0% { transform: translate(0,0) scale(1); opacity: 0 } 10% { opacity: 1 } 55% { opacity: .9 } 100% { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0 } }
+.st1 .sd { animation: sdRise 2.2s cubic-bezier(.2,.7,.3,1) both; }
 
 .shock { position: absolute; top: 490px; left: 150px; width: 60px; height: 60px; box-sizing: border-box; border: 2px solid #F0D69A; border-radius: 50%; z-index: 9; opacity: 0; pointer-events: none; }
 .st1 .shock { animation: shock 1s ease-out both; }
@@ -411,5 +416,5 @@ html:not(.golm) .golm-only { display: none !important; }
 /* Reduced motion: everything resolves instantly; no looping motion, no petals. */
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; transition-delay: 0s !important; }
-  .petals, .sparks, .flash, .sweep-wrap { display: none; }
+  .petals, .sparks, .flash, .sweep-wrap, .seal-dust { display: none; }
 }
