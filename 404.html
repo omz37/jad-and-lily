@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jad &amp; Lily</title>
+<script>
+  // GitHub Pages serves this page for unknown paths: turn /invite/<slug> into /?g=<slug>
+  // (keeps ?lang=…). Works at the domain root and under /<repo>/ on <user>.github.io.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var m = location.pathname.match(/^(.*?)\/invite\/([^/?#]+)/);
+    if (m) {
+      var slug = m[2];
+      try { slug = decodeURIComponent(slug); } catch (e) {}
+      q.set('g', slug);
+      location.replace(m[1] + '/?' + q.toString());
+      return;
+    }
+    var base = '/';
+    if (/\.github\.io$/.test(location.hostname)) {
+      var first = location.pathname.split('/')[1];
+      if (first) base = '/' + first + '/';
+    }
+    location.replace(base);
+  })();
+</script>
+</head>
+<body></body>
+</html>
