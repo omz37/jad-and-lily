@@ -9,9 +9,7 @@
   const RSVP_URL = 'https://script.google.com/macros/s/AKfycbyzcUryaF9V2UtimFBegFrD61FzgP8FaSJUGvtJA6gqXNLGlfDrXAXvjJjIPZ83Shmo4Q/exec';
   // Countdown target: Friday 16 April 2027, 5 pm in France (UTC+2 in April), Château d'Hénonville.
   const EVENT_DATE = new Date('2027-04-16T17:00:00+02:00');
-  // Haydn, String Quartet Op. 64 No. 5 "The Lark", I. Allegro moderato (Musopen String Quartet, public domain).
-  // Ogg is half the size; MP3 for browsers that cannot play Ogg (older Safari).
-  const MUSIC_URL = new Audio().canPlayType('audio/ogg; codecs="vorbis"') ? 'assets/haydn-lark.ogg' : 'assets/haydn-lark.mp3';
+  const MUSIC_URL = 'assets/canon-piano.mp3';
   const MUSIC_VOLUME = 0.6;
   const STAGE_TIMES = [600, 1450, 3050]; // ms after the tap → stages 2, 3, 4 (the seal dissolves first)
   const LANGS = ['en', 'fr', 'ar'];

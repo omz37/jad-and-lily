@@ -40,7 +40,6 @@ Il suffit d'envoyer un lien avec le nom de l'invité (« Dear Sarah Khoury ») :
 **Langue** : `?lang=fr|ar|en` dans le lien (pour forcer) → langue du navigateur / de l'appareil → anglais.
 
 **Musique** : lecture tentée dès l'ouverture de la page. Si le navigateur la bloque (toujours sur iPhone, souvent ailleurs), elle démarre au premier toucher sur la page. Un bouton rond en bas à droite coupe ou remet le son.
-Morceau : Haydn, Quatuor op. 64 n° 5 « L'Alouette », 1er mouvement, par le Musopen String Quartet (domaine public, via Wikimedia Commons). `assets/haydn-lark.ogg`, avec `assets/haydn-lark.mp3` pour les navigateurs qui ne lisent pas l'Ogg.
 
 ## Google Sheet (RSVP)
 
