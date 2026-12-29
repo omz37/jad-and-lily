@@ -214,6 +214,8 @@ body:not(.ready) * { animation-play-state: paused !important; }
 .c-rule span { width: 52px; height: 1px; background: var(--ink); opacity: .55; }
 .c-rule svg { display: block; fill: var(--ink); }
 .c-venue { margin-top: 8px; font-family: var(--caps); font-weight: 700; font-size: 13px; line-height: 1.5; letter-spacing: .06em; white-space: pre-line; }
+.c-addr { margin-top: 3px; font-family: var(--caps); font-weight: 600; font-size: 11px; line-height: 1.55; letter-spacing: .05em; white-space: pre-line; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(92,74,58,.45); -webkit-tap-highlight-color: transparent; }
+.c-addr:hover, .c-addr:focus-visible { text-decoration-color: currentColor; }
 
 /* ---------- Final state ---------- */
 .final { display: contents; }
@@ -326,6 +328,8 @@ body:not(.ready) * { animation-play-state: paused !important; }
 .ar .cd { margin-bottom: 32px; }
 .ar .f-party { font-size: 28px !important; }
 .ar .card .f-small { font-size: 18px !important; }
+/* The address stays in Latin script, left to right. */
+.ar .c-addr, .ar .g-addr { direction: ltr; unicode-bidi: isolate; font-size: 14px; line-height: 1.35; }
 .ar .f-btn { font-size: 16px !important; }
 .ar .dear { font-size: 28px; }
 
@@ -381,6 +385,7 @@ html:not(.golm) .golm-only { display: none !important; }
 .g-date { margin-top: 2px; font-size: 17px; letter-spacing: .08em; }
 .g-date .sup { font-size: 10px; vertical-align: 6px; }
 .g-venue { margin-top: 8px; font-size: 12px; line-height: 1.45; letter-spacing: .06em; white-space: pre-line; color: #0F6B4B; }
+.g-addr { margin-top: 3px; font-size: 11px; line-height: 1.5; letter-spacing: .05em; white-space: pre-line; color: #1F4E9C; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(31,78,156,.45); -webkit-tap-highlight-color: transparent; }
 
 /* Countdown, buttons, message */
 .golm .cd-label { font-weight: 700; }

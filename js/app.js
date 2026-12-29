@@ -7,9 +7,8 @@
   // ---- Settings ---------------------------------------------------------------------------
   // Apps Script web app URL (ends with /exec). Empty = RSVPs are only logged in the console.
   const RSVP_URL = 'https://script.google.com/macros/s/AKfycbyzcUryaF9V2UtimFBegFrD61FzgP8FaSJUGvtJA6gqXNLGlfDrXAXvjJjIPZ83Shmo4Q/exec';
-  // Countdown target: midnight on Friday 16 April 2027, guest's local time.
-  // Once the time is known, use e.g. new Date('2027-04-16T19:00:00+02:00') (Château d'Hénonville, France).
-  const EVENT_DATE = new Date(2027, 3, 16, 0, 0, 0);
+  // Countdown target: Friday 16 April 2027, 5 pm in France (UTC+2 in April), Château d'Hénonville.
+  const EVENT_DATE = new Date('2027-04-16T17:00:00+02:00');
   const MUSIC_URL = 'assets/canon-piano.mp3';
   const MUSIC_VOLUME = 0.6;
   const STAGE_TIMES = [600, 1450, 3050]; // ms after the tap → stages 2, 3, 4 (the seal dissolves first)
