@@ -17,8 +17,8 @@ apps-script/Code.gs à coller dans le Google Sheet
 ## Réglages (en haut de `js/app.js`)
 
 - `RSVP_URL` : URL `/exec` de l'Apps Script. Vide = les réponses sont seulement écrites dans la console.
-- `EVENT_DATE` : cible du compte à rebours (minuit le 10 avril 2027, heure locale de l'invité).
-  Quand le lieu et l'heure seront connus : `new Date('2027-04-10T19:00:00+03:00')`, et mettre à jour `venue` dans `js/i18n.js`.
+- `EVENT_DATE` : cible du compte à rebours (minuit le vendredi 16 avril 2027, heure locale de l'invité).
+  Quand l'heure sera connue : `new Date('2027-04-16T19:00:00+02:00')` (heure de Paris), et mettre à jour `venue` dans `js/i18n.js`.
 
 ## Invités : aucune liste à gérer
 
